@@ -56,7 +56,7 @@ export function validateInquiry(form: FormData, today: Date): InquiryState {
   const errors: InquiryState["errors"] = {};
 
   if (!values.name) errors.name = "Please enter your name.";
-  if (!values.email && !values.phone) errors.contact = "Add an email or a phone / Messenger number so we can reach you.";
+  if (!values.email && !values.phone) errors.contact = "Add an email or phone number so we can reach you.";
   if (values.email && !EMAIL.test(values.email)) errors.email = "Enter a valid email address.";
   if (values.services.length === 0) errors.services = "Pick at least one thing you need.";
   if (values.date) {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Booking guide", description: "What to prepare for a live event or recording, how to check a date and what goes into your quote." };
+export const metadata: Metadata = { title: "Booking guide", description: "What to prepare for a live event or recording and how to check a date with Sander." };
 
 const questions = [
   ["Can I start without a date or venue?", "Yes. Leave those fields blank in the planner. An approximate month, town or venue shortlist in your notes is enough to start a conversation."],
@@ -13,20 +13,20 @@ const questions = [
 
 export default function BookingGuidePage() {
   return <div className="wrap chapter">
-    <header className="page-intro"><Link href="/" className="text-link text-sm">← Home</Link>
-      <h1 className="display-title">Booking guide</h1><p>From choosing a voice to confirming the details with Sander.</p>
+    <header className="page-intro">
+      <h1 className="display-title">Booking guide</h1>
     </header>
     <div className="section-split">
       <section aria-labelledby="start"><h2 id="start" className="font-display text-3xl">How booking works</h2>
         <ol className="booking-steps">
           <li><strong>Choose your service</strong><p>Compare hosting and recording options. <Link href="/services">Explore services</Link></p></li>
           <li><strong>Prepare your brief</strong><p>Tell Sander about your audience, timing and preferred style. <Link href="/plan">Open the planner</Link></p></li>
-          <li><strong>Confirm the details</strong><p>Agree on your scope, schedule and final quote with Sander before the event or recording.</p></li>
+          <li><strong>Confirm the details</strong><p>Agree on your scope and schedule directly with Sander before the event or recording.</p></li>
         </ol>
       </section>
-      <section aria-labelledby="faq"><h2 id="faq" className="mb-5 font-display text-3xl">Common questions</h2>
-        <div className="script-list guide-questions">{questions.map(([q,a]) => <details key={q}><summary>{q}<span aria-hidden="true" className="expand">+</span></summary><p>{a}</p></details>)}</div>
-        <Link href="/talent/sir-sander#avail" className="text-link mt-4">Check Sander’s calendar <span aria-hidden="true">→</span></Link>
+      <section aria-labelledby="faq"><h2 id="faq" className="mb-6 font-display text-3xl">Common questions</h2>
+        <div className="script-list guide-questions">{questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <Link href="/#check-a-date" className="text-link mt-4">Check Sander’s calendar</Link>
       </section>
     </div>
   </div>;

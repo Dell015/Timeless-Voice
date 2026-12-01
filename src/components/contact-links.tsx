@@ -2,9 +2,9 @@ import { CONTACT_EMAIL, CONTACT_FACEBOOK, CONTACT_MOBILE, CONTACT_SMS, CONTACT_T
 
 export function ContactLinks() {
   return (
-    <address className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted not-italic">
+    <address className="contact-links">
       <a className="ulink" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      <span className="inline-flex flex-wrap items-center gap-x-2">
+      <span className="inline-flex flex-wrap items-center gap-2 sm:gap-x-4">
         <a className="ulink" href={CONTACT_TEL}>{CONTACT_MOBILE}</a>
         <a className="ulink" href={CONTACT_SMS}>Text us</a>
       </span>

@@ -5,13 +5,13 @@ import { ContactLinks } from "./contact-links";
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-8">
-        <Link href="/" aria-label="Timeless Voices home"><Brand /></Link>
+      <div className="wrap site-footer-content">
         <div className="space-y-2">
-          <p className="text-sm text-muted">Tuguegarao, Philippines</p>
-          <ContactLinks />
+          <Link href="/" aria-label="Timeless Voice home"><Brand /></Link>
+          <p className="text-muted">Tuguegarao, Cagayan, Philippines</p>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1 text-sm"><Link className="ulink py-2" href="/booking-guide">Booking guide</Link><Link className="ulink py-2" href="/plan">Event planner</Link><Link className="ulink py-2" href="/privacy">Privacy</Link></nav>
+        <ContactLinks />
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2"><Link className="ulink py-2" href="/booking-guide">Booking guide</Link><Link className="ulink py-2" href="/privacy">Privacy</Link></nav>
       </div>
     </footer>
   );

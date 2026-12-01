@@ -5,20 +5,37 @@ import { ContactLinks } from "@/components/contact-links";
 import { InquiryForm } from "@/components/inquiry-form";
 import { talents } from "@/data/talents";
 
-export const metadata: Metadata = { title: "Plan your event" };
+export const metadata: Metadata = { title: "Book Sander" };
+
+function PlannerFallback() {
+  return (
+    <div className="plan-flow planner-fallback" aria-busy="true">
+      <section className="calendar">
+        <h2 className="section-title">Check a date</h2>
+        <p className="mt-2 text-muted">Select a date. Sander confirms availability directly.</p>
+        <div className="calendar-month" aria-hidden="true" />
+        <p role="status" className="text-muted">Loading booking options…</p>
+      </section>
+      <section className="form-paper">
+        <h2 className="section-title">Your booking brief</h2>
+      </section>
+    </div>
+  );
+}
 
 export default function PlanPage() {
+  const { name, slug, booked } = talents[0];
   return (
     <div className="wrap chapter form-grid">
       <header>
-        <Link className="text-link mb-4 text-sm" href="/">← Home</Link>
+        <Link className="text-link mb-4" href="/">Home</Link>
         <h1 className="display-title">Bookings are now open.</h1>
-        <p className="mt-5 max-w-md text-lg text-muted">Prepare a booking brief for an event or recording. Add what you know, then save a copy to share with the talent.</p>
-        <p className="mt-5 max-w-md text-sm text-muted">Every event and script is different. Message us for a quote. Sander confirms your booking directly with you.</p>
+        <p className="mt-4 max-w-md text-muted">Choose a date or prepare a booking brief. Sander confirms your booking directly.</p>
+        <p className="mt-4 max-w-md text-muted">Every event and script is different. Message us for a quote.</p>
         <div className="mt-6"><ContactLinks /></div>
       </header>
-      <Suspense fallback={<p>Loading planner…</p>}>
-        <InquiryForm talents={talents.map(({ slug, name }) => ({ slug, name }))} />
+      <Suspense fallback={<PlannerFallback />}>
+        <InquiryForm talents={talents.map(({ slug, name }) => ({ slug, name }))} calendar={{ name, slug, booked }} />
       </Suspense>
     </div>
   );

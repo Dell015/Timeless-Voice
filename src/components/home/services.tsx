@@ -1,17 +1,17 @@
 import Link from "next/link";
 
-import { services } from "@/data/services";
-
 export function Services() {
   return (
     <section id="services" className="section-wash">
       <div className="wrap chapter section-split">
-        <div><h2 className="display-title">Services</h2><p className="mt-4 max-w-xs text-muted">Choose a service to start your project brief.</p><Link href="/services" className="text-link mt-3">Explore services →</Link></div>
-        <ul className="service-index">
-          {services.map((s) => <li key={s.title}><Link href={`/plan?service=${encodeURIComponent(s.option)}`}>
-            <div><h3>{s.title}</h3><p>{s.description}</p></div><span aria-hidden="true">↗</span>
-          </Link></li>)}
-        </ul>
+        <h2 className="display-title">Services</h2>
+        <div>
+          <ul className="home-service-summary">
+            <li><strong>Event hosting</strong><span>Weddings, debuts, corporate and community events.</span></li>
+            <li><strong>Voice-over</strong><span>Narration, advertising, character voices and audio projects.</span></li>
+          </ul>
+          <Link href="/services" className="text-link mt-4">View all services</Link>
+        </div>
       </div>
     </section>
   );

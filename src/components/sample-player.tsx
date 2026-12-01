@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export function SamplePlayer({ name, src }: { name: string; src?: string }) {
@@ -11,8 +10,6 @@ export function SamplePlayer({ name, src }: { name: string; src?: string }) {
     document.addEventListener("play", pauseOther, true);
     return () => document.removeEventListener("play", pauseOther, true);
   }, []);
-  if (!src || failed) {
-    return <Link href="/#work" className="text-link">{failed ? "Audio unavailable · Read scripts" : "Read sample scripts"} <span aria-hidden="true">↗</span></Link>;
-  }
+  if (!src || failed) return null;
   return <audio ref={audio} controls preload="none" aria-label={name + " voice sample"} src={src} onError={() => setFailed(true)} className="max-w-full" />;
 }

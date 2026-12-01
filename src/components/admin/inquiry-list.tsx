@@ -24,7 +24,7 @@ export function InquiryList({ rows, onDemoChange }: { rows: BookingRecord[]; onD
       {row.email && <div><dt>Email</dt><dd>{row.email}</dd></div>}
       {row.phone && <div><dt>Phone or Messenger</dt><dd>{row.phone}</dd></div>}
       {row.place && <div><dt>Venue or town</dt><dd>{row.place}</dd></div>}
-      <div><dt>Preferred talent</dt><dd>{row.talent === "sir-sander" ? "Sir Sander" : "Help me choose"}</dd></div>
+      <div><dt>Preferred talent</dt><dd>{row.talent === "sander" || row.talent === "sir-sander" ? "Sander" : "Help me choose"}</dd></div>
     </dl>{row.details && <p className="inquiry-notes">{row.details}</p>}<StatusControl row={row} onDemoChange={onDemoChange} /></div>
   </details>)}</div>;
 }

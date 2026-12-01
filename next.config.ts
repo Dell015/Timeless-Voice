@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
+  redirects() {
+    return [{ source: "/talent/sir-sander", destination: "/talent/sander", permanent: true }];
+  },
   turbopack: {
     rules: {
       "*.css": {

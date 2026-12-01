@@ -5,8 +5,8 @@ import { statuses, type BookingRecord, type BookingStatus } from "@/lib/booking-
 import { InquiryList } from "./inquiry-list";
 
 const examples: BookingRecord[] = [
-  { id: "demo-wedding", created_at: "2026-11-20T03:00:00Z", status: "New", name: "Sample wedding couple", services: ["Event hosting"], email: "couple@example.com", phone: "", talent: "sir-sander", event_date: null, place: "Tuguegarao", details: "An evening reception for 80 guests. We would like help introducing the wedding party." },
-  { id: "demo-narration", created_at: "2026-11-18T01:30:00Z", status: "In review", name: "Sample production team", services: ["Voice over"], email: "producer@example.com", phone: "", talent: "sir-sander", event_date: null, place: "", details: "A 90-second documentary introduction with a calm, conversational read." },
+  { id: "demo-wedding", created_at: "2026-11-20T03:00:00Z", status: "New", name: "Sample wedding couple", services: ["Event hosting"], email: "couple@example.com", phone: "", talent: "sander", event_date: null, place: "Tuguegarao", details: "An evening reception for 80 guests. We would like help introducing the wedding party." },
+  { id: "demo-narration", created_at: "2026-11-18T01:30:00Z", status: "In review", name: "Sample production team", services: ["Voice over"], email: "producer@example.com", phone: "", talent: "sander", event_date: null, place: "", details: "A 90-second documentary introduction with a calm, conversational read." },
 ];
 
 export function DemoInbox() {
