@@ -101,7 +101,7 @@ Existing pricing questions to ask him too: Q-18, Q-19, Q-50, Q-69, Q-74, Q-80, Q
 ### Website build (asked before coding, 2026-11-01)
 Project folder: C:\Users\Admin\VS-IDE\Timeless-Voice (connected, currently empty).
 - **Q-116 to Q-120** Answered 2026-11-01, see A-29 to A-33 below.
-- **Q-121 to Q-142** The user said "you decide for now, base it on what is already answered, use placeholders for everything else." Claude applied defaults, listed in the brain file under "Build Defaults." They stay open so the user can override any of them. Exception: Q-132 (look and feel) is partly answered in A-34, and the design direction is being chosen from options.
+- **Q-121 to Q-142** The user said "you decide for now, base it on what is already answered, use placeholders for everything else." Defaults were applied, listed in the brain file under "Build Defaults." They stay open so the user can override any of them. Exception: Q-132 (look and feel) is partly answered in A-34, and the design direction is being chosen from options.
 - **Q-121** First build scope: homepage with category tiles, Sir Sander's profile with sample player, services, portfolio and testimonials, inquiry form, Messenger/Viber buttons, privacy page. Anything to add or remove?
 - **Q-122** Project Planner in the first build (hosting and VO estimates for Sir Sander are possible now), or after the core site?
 - **Q-123** Availability calendar in the first build (simple month view, open/booked, updated by you or a coordinator)?
@@ -121,7 +121,7 @@ Project folder: C:\Users\Admin\VS-IDE\Timeless-Voice (connected, currently empty
 - **Q-137** Show his prices publicly (hosting from PHP 10,000, VO table), or only after inquiry?
 - **Q-138** Include a Training service page now, even though its prices are unknown?
 - **Q-139** Add Meta Pixel and analytics placeholders for tracking the reels?
-- **Q-140** OK for Claude to draft a privacy notice and terms for review (not legal advice)?
+- **Q-140** OK to draft a privacy notice and terms for review (not legal advice)?
 - **Q-141** Deadline for the first live version, and any reel launch date?
 - **Q-142** How to review progress: screenshots from a local run, or a published preview link?
 
@@ -227,4 +227,4 @@ Project folder: C:\Users\Admin\VS-IDE\Timeless-Voice (connected, currently empty
 | A-33 | Copy brain and questions files into the project folder? (Q-120) | Yes, into docs/ | 2026-11-01 |
 | A-34 | Look and feel (part of Q-132) | Modern, minimalist, clean, and easy to use. Must not be recognizable as AI-made. Based on researched UI/UX practice with creative motion | 2026-11-01 |
 | A-35 | Which design direction? (was Q-143) | A and B combined, with light and dark mode: dark mode is Noir Gold (A), light mode is Warm Paper (B) | 2026-11-01 |
-| A-36 | GitHub repo, and pushing? (was Q-144) | The folder's own git config has origin https://github.com/Dell015/Timeless-Voice.git. Claude never pushes to GitHub; the user pushes manually. Local commits are fine | 2026-11-01 |
+| A-36 | GitHub repo, and pushing? (was Q-144) | The folder's own git config has origin https://github.com/Dell015/Timeless-Voice.git. Only the user pushes to GitHub, manually. Local commits are fine | 2026-11-01 |

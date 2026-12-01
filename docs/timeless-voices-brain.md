@@ -130,10 +130,10 @@ Reminders on the matrix:
 - **Accounts:** Supabase, GitHub, and Vercel accounts exist. No domain yet. Deploy to a Vercel URL for now. **Building the site is the priority.**
 - **Repo:** https://github.com/Dell015/Timeless-Voice (git initialized on branch main, remote origin set, no commits yet). Commit as we go.
 - **Docs:** brain and questions files are copied into the project's docs/ folder.
-- **Git rule (standing, set 2026-11-01): Claude never pushes to GitHub. The user pushes manually.** Claude may make local commits only.
-- **Windows note:** the user's PC is Windows, so Claude never installs packages (node_modules) or build output (.next) inside the project folder. The user runs `npm install` and `npm run dev` on their own PC. Claude tests builds in a scratch copy.
+- **Git rule (standing, set 2026-11-01): only the user pushes to GitHub, manually.** Other changes stay as local commits.
+- **Windows note:** the user's PC is Windows, so packages (node_modules) and build output (.next) are never installed inside the project folder for the user. The user runs `npm install` and `npm run dev` on their own PC. Test builds happen in a scratch copy.
 - **Look and feel:** modern, minimalist, clean, and easy for people to use. The design must not be recognizable as AI-made. Base it on researched UI/UX practice, modern design, and creative motion.
-- **Rule for gaps:** where something is not answered, Claude decides from what is already confirmed and uses clearly marked placeholders for everything else.
+- **Rule for gaps:** where something is not answered, the decision is made from what is already confirmed, with clearly marked placeholders for everything else.
 
 ### Design Principles (from research, 2026-11-01)
 - Avoid the common tells: one default font used everywhere (Inter), indigo-to-purple gradients, three identical rounded cards in a row, thin interchangeable icons, and headlines that could describe any business.
@@ -146,13 +146,13 @@ Reminders on the matrix:
 - **Dark mode = A (Noir Gold):** background #0F0E0C, surface #16130F, borders #2A2620, text #F3EEE4, muted #B9B1A3 and #8C857A, gold accent #C8A24A. Primary buttons are gold with dark text.
 - **Light mode = B (Warm Paper):** background #F5F0E6, surface #EDE5D4, borders #D9D0BE, text #16130F, muted #5C5547, ochre accent #A8741A. Primary buttons are ink with paper-colored text. (Gold is too pale on paper, so the accent shifts to ochre.)
 - **Toggle:** a theme switch in the header. It follows the device setting by default and remembers the visitor's choice.
-- **Claude's decisions to combine them:** one type pair for both modes (Fraunces for headings, Instrument Sans for body), A's hero with the portrait and floating sample player, B's editorial index list for services, A's talent card, and a waitlist card for "More voices joining soon". Motion stays purposeful and turns off for visitors who prefer reduced motion.
+- **Decisions to combine them:** one type pair for both modes (Fraunces for headings, Instrument Sans for body), A's hero with the portrait and floating sample player, B's editorial index list for services, A's talent card, and a waitlist card for "More voices joining soon". Motion stays purposeful and turns off for visitors who prefer reduced motion.
 
 **Options that were shown (for reference)**
 - **A. Noir Gold Editorial:** near-black warm background, restrained gold accent used only for actions and highlights, editorial serif headlines with a clean sans for body. Continues his existing black-and-gold brand. Motion: slow fade-up on scroll, gold underline that draws on hover, waveform that moves while a sample plays.
 - **B. Warm Paper Minimal:** warm off-white background, near-black ink, one ochre accent, very large serif headlines and lots of whitespace, like a printed program. Motion: line-by-line type reveals, soft image masks, hover that inverts a card.
 - **C. Sound-First Kinetic:** charcoal-navy background with one bright amber accent. A large live waveform and play button lead the hero, and type reacts to the audio. Most motion, so it needs performance care on mid-range Android phones.
-- **Claude's recommendation:** A, with only the player borrowing C's waveform, because it keeps his brand and keeps the page light. B is the safest if "clean and easy" matters most.
+- **Recommendation:** A, with only the player borrowing C's waveform, because it keeps his brand and keeps the page light. B is the safest if "clean and easy" matters most.
 
 ### Content and Media
 - Content (audio, photos, videos) must be **collected before building**. A card without a good voice sample looks weak.
@@ -235,7 +235,7 @@ Researched 2026-10-30. No Philippine survey measures willingness to pay for host
 - Which platform the boost runs on (Facebook, Instagram, TikTok) and the budget
 - **To discuss with Sir Sander:** travel beyond Cagayan and Isabela (Q-69), his other service rates (Q-80), overtime (Q-95), whether the 2023 VO matrix is current (Q-96), VO usage rights and rush fees (Q-97), and where his clients are (Q-98)
 - How the existing "Timeless Voice by Sander" brand relates to Timeless Voices (Q-94)
-- **Website build:** Q-116 to Q-120 answered. Q-121 to Q-142 have Claude's defaults (section 7b); the user can override. Repo confirmed (A-36); Claude never pushes.
+- **Website build:** Q-116 to Q-120 answered. Q-121 to Q-142 have build defaults (section 7b); the user can override. Repo confirmed (A-36); only the user pushes.
 - **Pricing questions for Sir Sander:** event-type, season, short and long events, company rates, rush fees, discounts, combos, VO extras, singing, songs, scripts, training, and payment terms (Q-99 to Q-115)
 - Calendar details: format, sync, date holds, who updates it in the MVP (Q-82 to Q-88)
 - Rules for suggesting alternatives when a talent is unavailable (Q-89)
@@ -277,7 +277,7 @@ Researched 2026-10-30. No Philippine survey measures willingness to pay for host
 6. Talent portal and onboarding of the other 10 talents
 7. Payments
 
-## 7b. Build Defaults (Claude's decisions for the first build, 2026-11-01)
+## 7b. Build Defaults (decisions for the first build, 2026-11-01)
 
 Applied because the user said "you decide for now, base it on what is already answered, use placeholders for the rest." Not confirmed by the user. Any can be changed. Question IDs in brackets.
 
