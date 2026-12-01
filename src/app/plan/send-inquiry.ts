@@ -23,6 +23,6 @@ export async function sendInquiry(_state: { sent: boolean; message: string }, fo
       event_date: str("date") || null, place: str("place"), details: str("details") });
     return { sent: true, message: "Your inquiry reached Sander’s studio. Sander can use the contact details in your brief to follow up." };
   } catch {
-    return { sent: false, message: "Delivery could not be confirmed. Try again or download your brief." };
+    return { sent: false, message: "Please contact Sander directly or download your brief." };
   }
 }

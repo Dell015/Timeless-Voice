@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { LoginForm } from "@/components/admin/login-form";
 import { InquiryList } from "@/components/admin/inquiry-list";
@@ -19,6 +20,7 @@ function inboxLink(status: BookingStatus | null, page = 1) {
 
 async function Studio({ searchParams }: PageProps<"/admin">) {
   await connection();
+  if (process.env.NODE_ENV === "production" && !process.env.SUPABASE_URL?.trim()) notFound();
   const connected = studioConnected();
   let owner = false;
   try { owner = connected && await signedInOwner(); }

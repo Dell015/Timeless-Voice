@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { talents, peso } from "@/data/talents";
 
 export function Hero() {
-  const featured = talents[0];
   return (
     <>
       <section className="hero">
@@ -23,8 +21,7 @@ export function Hero() {
       </section>
       <div className="rate-strip">
         <dl className="wrap facts">
-          <div><dt>Event hosting</dt><dd>From {peso(featured.hosting.from)} <span>/ event</span></dd></div>
-          <div><dt>Voice over</dt><dd>From {peso(featured.voRates[0].price)} <span>/ recording</span></dd></div>
+          <div className="col-span-2"><dt>Booking inquiries</dt><dd>Every event and script is different. Message us for a quote.</dd></div>
           <div><dt>Home base</dt><dd>Tuguegarao <span>/ Philippines</span></dd></div>
         </dl>
       </div>

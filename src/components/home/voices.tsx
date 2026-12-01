@@ -13,7 +13,7 @@ export function Voices() {
           <h2 className="display-title">{talent.name}</h2>
           <p className="mt-2 font-medium text-accent">{talent.tags.join(" · ")}</p>
           <p className="mt-4 max-w-lg text-muted">{talent.bio}</p>
-          <Link className="text-link mt-6" href={`/talent/${talent.slug}`}>View profile &amp; rates <span aria-hidden="true">↗</span></Link>
+          <Link className="text-link mt-6" href={`/talent/${talent.slug}`}>View profile <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
     </section>

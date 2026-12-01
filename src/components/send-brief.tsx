@@ -1,19 +1,21 @@
 "use client";
 
-import { useActionState } from "react";
-import Link from "next/link";
-import { sendInquiry } from "@/app/plan/send-inquiry";
+import { CONTACT_FACEBOOK, CONTACT_SMS, CONTACT_TEL } from "@/lib/contact";
+import type { bookingEmail } from "@/lib/inquiry";
 
-export function SendBrief({ id, values }: { id: string; values: Record<string, string | string[]> }) {
-  const [state, action, pending] = useActionState(sendInquiry, { sent: false, message: "" });
-  return <div className="delivery-panel">
-    {state.sent ? <p role="status">{state.message}</p> : <form action={action}>
-      <input type="hidden" name="request_id" value={id} />
-      {Object.entries(values).flatMap(([name, value]) => (Array.isArray(value) ? value : [value]).map(item => <input type="hidden" key={name + item} name={name} value={item} />))}
-      <h3 className="font-display text-2xl">Send to Sander</h3>
-      <label className="my-3 flex items-start gap-2"><input className="mt-1.5" type="checkbox" name="consent" value="yes" required /><span>I agree to share this brief and my contact details with Sander for this inquiry.</span></label>
-      <div className="flex flex-wrap items-center gap-4"><button className="btn" disabled={pending}>{pending ? "Sending…" : "Send inquiry"}</button><Link className="text-link" href="/privacy" target="_blank" rel="noopener noreferrer">Privacy <span className="sr-only">(opens in a new tab)</span></Link></div>
-      <p role="status" className="mt-2 text-sm">{state.message}</p>
-    </form>}
+export function SendBrief({ email }: { email: ReturnType<typeof bookingEmail> }) {
+  return <div className="delivery-panel brief-actions space-y-3">
+    <h3 className="font-display text-2xl">Send to Sander</h3>
+    <div className="flex flex-wrap items-center gap-3">
+      <a className="btn" href={email.href}>Send by email</a>
+      <a className="btn" href={CONTACT_FACEBOOK} target="_blank" rel="noopener noreferrer">Message us on Facebook</a>
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Call or text">
+        <span className="font-semibold">Call or text:</span>
+        <a className="btn" href={CONTACT_TEL}>Call</a>
+        <a className="text-link" href={CONTACT_SMS}>Text</a>
+      </div>
+    </div>
+    <p className="text-sm text-muted">Email opens your mail app. For Facebook or text, copy your brief below to share it.</p>
+    {email.shortened && <p className="text-sm text-muted">Your brief is too long for an email link. Copy the full brief into your email or download and attach it.</p>}
   </div>;
 }

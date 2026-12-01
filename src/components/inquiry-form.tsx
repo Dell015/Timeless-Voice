@@ -3,21 +3,21 @@
 import { SendBrief } from "./send-brief";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
-import { SERVICE_OPTIONS, validateInquiry } from "@/lib/inquiry";
+import { bookingEmail, SERVICE_OPTIONS, validateInquiry } from "@/lib/inquiry";
 import { localDateKey } from "@/lib/calendar";
 
 const field = "mt-1 w-full rounded-lg border px-3 py-2.5 text-ink";
 const label = "block font-semibold";
 type TalentOption = { slug: string; name: string };
 
-export function InquiryForm({ talents, canSend }: { talents: TalentOption[]; canSend: boolean }) {
+export function InquiryForm({ talents }: { talents: TalentOption[] }) {
   const query = useSearchParams();
   const talent = talents.find(t => t.slug === query.get("talent"));
   const date = query.get("date") || "";
   const initialDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "";
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
-  const [prepared, setPrepared] = useState<{ id: string; values: Record<string, string | string[]> } | null>(null);
-  const [brief, setBrief] = useState("");
+  const [prepared, setPrepared] = useState<{ brief: string; email: ReturnType<typeof bookingEmail> } | null>(null);
+  const brief = prepared?.brief || "";
   const [notice, setNotice] = useState("");
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -47,8 +47,8 @@ export function InquiryForm({ talents, canSend }: { talents: TalentOption[]; can
       "Date: " + (v.date || "To be decided"), v.place && "Location: " + v.place,
       v.details && "Project notes: " + v.details,
     ];
-    if (canSend) setPrepared({ id: crypto.randomUUID(), values: result.values });
-    setBrief(lines.filter((line, i) => line || i === 1).join("\n"));
+    const nextBrief = lines.filter((line, i) => line || i === 1).join("\n");
+    setPrepared({ brief: nextBrief, email: bookingEmail(String(v.name), nextBrief) });
     setNotice("");
     requestAnimationFrame(() => resultHeading.current?.focus());
   }
@@ -63,18 +63,18 @@ export function InquiryForm({ talents, canSend }: { talents: TalentOption[]; can
 
   return (
     <div className="form-paper">
-      {brief && <section>
+      {prepared && <section>
         <h2 ref={resultHeading} tabIndex={-1} className="font-display text-3xl">Your brief is ready</h2>
-        <p className="mt-2 text-muted">Download or copy this draft and share it with your talent. Your date still needs confirmation.</p>
+        <p className="mt-2 text-muted">Choose how to share your brief with Sander. Your date still needs confirmation.</p>
         <pre className="my-5 whitespace-pre-wrap wrap-anywhere rounded-lg bg-surface p-4 font-sans text-sm">{brief}</pre>
-        {canSend && prepared && <SendBrief id={prepared.id} values={prepared.values} key={prepared.id} />}
+        <SendBrief email={prepared.email} />
         <div className="brief-actions flex flex-wrap items-center gap-4">
           <button type="button" className="btn" onClick={download}>Download brief</button>
           <button type="button" className="text-link" onClick={async () => {
             try { await navigator.clipboard.writeText(brief); setNotice("Brief copied."); }
             catch { setNotice("Select the brief above to copy it, or use Download brief."); }
           }}>Copy text</button>
-          <button type="button" className="text-link" onClick={() => { setBrief(""); requestAnimationFrame(() => formRef.current?.querySelector("input")?.focus()); }}>Edit brief</button>
+          <button type="button" className="text-link" onClick={() => { setPrepared(null); requestAnimationFrame(() => formRef.current?.querySelector("input")?.focus()); }}>Edit brief</button>
         </div>
         <p role="status" className="mt-2 text-sm">{notice}</p>
       </section>}

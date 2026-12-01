@@ -3,9 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AvailabilityCalendar } from "@/components/availability-calendar";
-import { EstimateCalculator } from "@/components/estimate-calculator";
+import { ContactLinks } from "@/components/contact-links";
 import { SamplePlayer } from "@/components/sample-player";
-import { peso, talents } from "@/data/talents";
+import { talents } from "@/data/talents";
 
 export function generateStaticParams() {
   return talents.map((t) => ({ slug: t.slug }));
@@ -45,49 +45,12 @@ export default async function TalentPage({ params }: PageProps<"/talent/[slug]">
 
       <div className="profile-tools mt-12">
         <AvailabilityCalendar name={t.name} slug={t.slug} booked={t.booked} />
-        <EstimateCalculator talent={t} />
+        <section aria-labelledby="quote" className="tool-card">
+          <h2 id="quote" className="font-display text-3xl tracking-tight">Request a quote</h2>
+          <p className="mt-3 text-muted">Every event and script is different. Message us for a quote.</p>
+          <div className="mt-5"><ContactLinks /></div>
+        </section>
       </div>
-
-      <section aria-labelledby="hosting" className="mt-20 border-t border-line pt-10">
-        <h2 id="hosting" className="font-display text-3xl tracking-tight">Event hosting</h2>
-        <p className="mt-4 font-display text-5xl">
-          {peso(t.hosting.from)} <span className="text-xl text-muted">per hosting</span>
-        </p>
-        <p className="mt-3 max-w-xl text-muted">{t.hosting.note}</p>
-      </section>
-
-      <section aria-labelledby="vo" className="mt-16 border-t border-line pt-10">
-        <h2 id="vo" className="font-display text-3xl tracking-tight">Voice over</h2>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">Voice over prices by duration</caption>
-            <thead>
-              <tr className="border-b border-line text-sm text-subtle">
-                <th scope="col" className="py-3 pr-4 font-medium">Duration</th>
-                <th scope="col" className="py-3 pr-4 font-medium">Voice over</th>
-                <th scope="col" className="py-3 font-medium">Editing add-on</th>
-              </tr>
-            </thead>
-            <tbody>
-              {t.voRates.map((r) => (
-                <tr key={r.duration} className="border-b border-line">
-                  <th scope="row" className="py-3 pr-4 font-normal text-muted">{r.duration}</th>
-                  <td className="py-3 pr-4 font-semibold">{peso(r.price)}</td>
-                  <td className="py-3 text-muted">+{peso(r.edit)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-muted">{t.voExtra.note}</p>
-        <p className="mt-2 text-sm text-subtle">
-          Editing means adding the background music and sound effects you want. Script writing is not included.
-        </p>
-        <ul className="mt-6 list-disc space-y-1 pl-5 text-muted">
-          {t.voIncludes.map((i) => <li key={i}>{i}</li>)}
-        </ul>
-        <p className="mt-6 text-sm text-subtle">Rates are a guide and may change. Final price is confirmed when you book.</p>
-      </section>
     </div>
   );
 }
